@@ -120,6 +120,17 @@ npm start       # runs the compiled server
 - [x] [Schema validation against Google's rich results requirements](https://github.com/mk-techi/mcp-seo-audit/issues/3)
 - [x] [Publish to npm (`npx mcp-seo-audit`)](https://github.com/mk-techi/mcp-seo-audit/issues/4)
 
+## Built on
+
+The parsing and validation logic lives in four standalone packages, usable without MCP. This server keeps the fetching, timeouts, size limits and tool definitions.
+
+| Package | Used by | Does |
+|---|---|---|
+| [`@mk-techi/robots`](https://www.npmjs.com/package/@mk-techi/robots) | `check_robots` | Parses robots.txt per RFC 9309 and evaluates allow/disallow rules |
+| [`@mk-techi/jsonld`](https://www.npmjs.com/package/@mk-techi/jsonld) | `extract_schema`, `crawl_site` | Extracts JSON-LD from HTML and validates it against Google's rich result requirements |
+| [`@mk-techi/sitemap`](https://www.npmjs.com/package/@mk-techi/sitemap) | `parse_sitemap` | Parses sitemap.xml and sitemap index files |
+| [`@mk-techi/meta`](https://www.npmjs.com/package/@mk-techi/meta) | `audit_page`, `crawl_site` | Extracts on-page metadata: title, description, canonical, hreflang, headings, Open Graph, alt coverage, word count |
+
 ## License
 
 MIT

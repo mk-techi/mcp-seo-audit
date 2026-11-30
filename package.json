@@ -1,6 +1,6 @@
 {
   "name": "mcp-seo-audit",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "MCP server that gives AI assistants on-page SEO superpowers: audit any URL's metas, schema, robots.txt, sitemaps and links, plus real-user Core Web Vitals via the Chrome UX Report",
   "type": "module",
   "main": "dist/index.js",
@@ -44,9 +44,13 @@
     "node": ">=20.18.1"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@mk-techi/jsonld": "^0.1.0",
+    "@mk-techi/meta": "^0.1.0",
+    "@mk-techi/robots": "^0.1.0",
+    "@mk-techi/sitemap": "^0.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "cheerio": "^1.0.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "tsx": "^4.19.0",
